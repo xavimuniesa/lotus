@@ -2193,26 +2193,6 @@
        ------------------------------------------------------------------ */
     :root { --top: 50px; }
 
-    .topbar {
-      position: fixed;
-      z-index: 40;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: calc(var(--top) + env(safe-area-inset-top));
-      padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .topbar > * { pointer-events: auto; }
-    .tb-left, .tb-right { display: flex; gap: 8px; align-items: center; }
-    .tb-left { justify-self: start; position: relative; }
-    .tb-right { justify-self: end; }
-    .tb-center { min-width: 0; display: flex; justify-content: center; padding-right: 4px; }
 
     .tb-btn,
     .tb-btn.theme-toggle-btn {
@@ -2248,22 +2228,6 @@
     }
     .tb-lang span { font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em; }
 
-    .lema {
-      font-weight: 800;
-      letter-spacing: 0.26em;
-      margin-right: -0.26em;
-      font-size: clamp(10px, 2.9vw, 16px);
-      white-space: nowrap;
-      color: var(--text);
-    }
-    .lema .lm-w { color: #ff9a4d; }
-    .lema .lm-l { color: #6eaaff; }
-    .lema i { font-style: normal; opacity: 0.45; margin: 0 0.35em; }
-    html[data-theme="day"] .lema .lm-w { color: #c2500a; }
-    html[data-theme="day"] .lema .lm-l { color: #1d4fc4; }
-    html[data-theme="zz"] .lema span { color: var(--accent); }
-
-    .tb-center:has(.ara-sona-fila:not([hidden])) .lema { display: none; }
     .ara-sona-fila { margin-top: 0; gap: 6px; min-width: 0; max-width: 100%; }
     .ara-sona { flex: 0 1 auto; }
     .sleep-btn {
@@ -2498,11 +2462,7 @@
         --top: 22px;
         --side: calc(max(6px, env(safe-area-inset-left), env(safe-area-inset-right)) + 44px);
       }
-      .topbar { display: block; height: 0; padding: 0; }
-      .tb-left { position: fixed; top: calc(50% - 64px); flex-direction: column; gap: 10px; z-index: 41; left: max(6px, env(safe-area-inset-left)); }
       .tb-btn, .tb-btn.theme-toggle-btn { width: 36px; height: 36px; }
-      .tb-center { position: fixed; top: 3px; left: 50%; transform: translateX(-50%); z-index: 41; padding: 0; }
-      .lema { font-size: 11px; pointer-events: none; }
       .ara-sona { font-size: 0.7rem; padding: 2px 10px 2px 4px; }
       .lang-menu { position: fixed; top: 8px; left: calc(max(6px, env(safe-area-inset-left)) + 46px); max-height: calc(100dvh - 16px); }
       .lang-menu .lm-in { max-height: calc(100dvh - 26px); }
@@ -2955,7 +2915,6 @@
     }
     html[data-theme="zz"] .dialeg { z-index: 1100; }
     /* Zz de dos colors: halo de llum a la vora de l'esfera; el filtre el pinta amb el color de l'halo */
-    .zz-halo { display: none; }
     /* Halo dels tons de dos colors: capa fora del filtre, amb el contracolor (el de la temperatura gran).
        Neix a la vora del rellotge i s'apaga lentament cap a l'esfera; s'amaga mentre gira. */
     .watch-flip-wrap { position: relative; }
@@ -3008,6 +2967,12 @@
     #prev-month, #next-month { display: none; }
     .calendar-header-actions { align-items: center; }
     .calendar-header-actions .tb-btn, .calendar-header-actions .tb-btn.theme-toggle-btn { width: 36px; height: 36px; flex: none; }
+    .calendar-header .month-year-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (orientation: landscape) and (max-height: 420px) {
+      .calendar-header-actions { gap: 5px; }
+      .calendar-header-actions .tb-btn, .calendar-header-actions .tb-btn.theme-toggle-btn { width: 31px; height: 31px; }
+      .calendar-header-actions .tb-btn svg { width: 16px; height: 16px; }
+    }
     .peu-fila {
       display: flex; align-items: center; justify-content: center; gap: 10px;
       margin-top: 14px; min-width: 0;
@@ -3033,6 +2998,8 @@
     .peu-fila:has(#ara-sona-fila:not([hidden])) .placa-lloc { display: none; }
     .peu-fila .ara-sona-fila { margin: 0; flex: 0 1 auto; min-width: 0; }
     .peu-fila #veu-btn { flex: none; }
+    /* En columna, la targeta pren l'alçada del contingut (la base de 380 px és per a l'amplada en horitzontal) */
+    @media (orientation: portrait) { .calendar-section { flex: 0 0 auto; } }
     /* En Zz, com al model: fila del títol a dalt, la xifra al mig, la fila de baix al peu */
     html[data-theme="zz"] .calendar-section { display: flex; flex-direction: column; }
     html[data-theme="zz"] .calendar-header { order: 1; }
@@ -3080,7 +3047,7 @@
           <div class="case-shadow"></div>
 
           <!-- Cara davantera: Woodenson Automatic -->
-          <div class="watch-face-front"><div class="zz-halo" aria-hidden="true"></div>
+          <div class="watch-face-front">
             <div class="case-body case-pvd"></div>
             <svg class="face-svg" viewBox="-200 -200 400 400" role="img" aria-label="Woodenson Automatic · cronògraf" id="svg-wood"><defs>
 <radialGradient id="mBez" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#26272b"/><stop offset=".7" stop-color="#121315"/><stop offset="1" stop-color="#060607"/></radialGradient>
@@ -3099,7 +3066,7 @@
           </div>
 
           <!-- Cara posterior: Lotus Chronograph -->
-          <div class="watch-face-back"><div class="zz-halo" aria-hidden="true"></div>
+          <div class="watch-face-back">
             <div class="case-body case-pvd"></div>
             <svg class="face-svg" viewBox="-200 -200 400 400" role="img" aria-label="Lotus Chronograph · cronògraf" id="svg-lotus"><defs>
 <filter id="lShA" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx=".35" dy=".9" stdDeviation=".55" flood-color="#000" flood-opacity=".6"/></filter>
@@ -4748,8 +4715,9 @@
         n.textContent = `${fmt(c.temperature_2m)}°`;
         fl.textContent = c.apparent_temperature != null ? `(${t('feels').toLowerCase()} ${fmt(c.apparent_temperature)}°)` : '';
       } else {
-        n.textContent = '–';
-        fl.textContent = t('loadingWx');
+        const off = (document.getElementById('wx-desc') || {}).getAttribute?.('data-i18n') === 'wxOffline';
+        n.textContent = '';
+        fl.textContent = t(off ? 'wxOffline' : 'loadingWx');
       }
       fitZzTemp();
     }
@@ -6032,8 +6000,30 @@
       setWatchSize(watch);
       zoom = Math.max(0.5, Math.min(1.85, zoom));
       if (Math.abs(zoom - 1) > 0.005) section.style.zoom = zoom.toFixed(3);
+      // Guarda final: si per arrodoniments alguna cosa surt de la pantalla, el rellotge s'encongeix
+      const wr = document.getElementById('watchFlip').getBoundingClientRect();
+      const sr = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      let over = Math.max(0, -wr.top, wr.bottom - vh);
+      if (column) over = Math.max(over, sr.bottom - vh);
+      if (over > 0.5) setWatchSize(watch - over * (column ? 1 : 2) - 2);
       fitLocation();
+      fitTitles();
     }
+
+    // Títols de la targeta (mes, finestra o «Temperatura»): si no hi caben, la lletra s'encongeix
+    function fitTitles() {
+      document.querySelectorAll('.calendar-header .month-year-title').forEach(el => {
+        el.style.fontSize = '';
+        if (!el.offsetParent || el.clientWidth <= 0) return;
+        if (el.scrollWidth > el.clientWidth + 1) {
+          const fs = parseFloat(getComputedStyle(el).fontSize);
+          el.style.fontSize = Math.max(fs * 0.62, fs * el.clientWidth / el.scrollWidth - 0.3).toFixed(1) + 'px';
+        }
+      });
+    }
+    new MutationObserver(() => fitTitles())
+      .observe(document.querySelector('.calendar-header'), { childList: true, characterData: true, subtree: true });
 
     let fitTimer = null;
     function scheduleFit(delay = 60) {
@@ -6234,6 +6224,7 @@
           const descEl = document.getElementById('wx-desc');
           descEl.setAttribute('data-i18n', 'wxOffline');
           descEl.textContent = t('wxOffline');
+          renderZzTemp();
           clearTimeout(weatherRetry);
           weatherRetry = setTimeout(() => { if (currentCoords) refreshWeather(currentCoords.lat, currentCoords.lon); }, 2 * 60 * 1000);
         }
@@ -7217,50 +7208,50 @@
         ['swipe', 'Les finestres', ['Dit amunt o avall al calendari: obre o tanca les finestres.', 'Dit de costat: canvia de finestra (o de mes, al calendari).', 'Previsió del temps · Avui · Sol i lluna · Sant i efemèride · Properament · Aire · Alarmes · Ràdio · Podcasts · Notícies.']],
         ['cal', 'El calendari', ['Festius en vermell: toca\'ls per veure\'n el nom.', '«Avui» o doble toc al títol: torna al mes actual.', 'Les festes, només en català (amb les locals del municipi).']],
         ['moon', 'Temes i mode Zz', ['Botó del sol: automàtic (A) → dia → nit → Zz.', 'Zz: lliscar el dit de costat damunt l\'esfera canvia el color (6 colors i 19 combinacions de dos colors amb halo): cap a l\'esquerra, el següent; cap a la dreta, l\'anterior. Un toc gira el rellotge.', 'Dit amunt o avall damunt l\'esfera (o la roda del ratolí): intensitat del color.', 'En Zz les subesferes s\'amaguen fins que obres el cronògraf amb la corona o el poses en marxa, i sota el rellotge surt la temperatura amb un decimal i la sensació tèrmica.']],
-        ['row', 'La barra de dalt', ['Idioma: CA · FR · DE · IT · EN.', 'Altaveu: activa o silencia l\'anunci de l\'hora en punt.', 'Quan sona la ràdio o un podcast, «Ara sona»: pausa i temporitzador (15–90 min, amb baixada gradual del volum).']],
+        ['row', 'La fila de baix', ['Idioma: CA · FR · DE · IT · EN. Placa: la població (toca-la per veure la ubicació).', 'Altaveu: activa o silencia l\'anunci de l\'hora en punt.', 'Quan sona la ràdio o un podcast, «Ara sona»: pausa i temporitzador (15–90 min, amb baixada gradual del volum).']],
         ['bell', 'Alarmes', ['Toca l\'hora per canviar-la i tria els dies.', 'Sonen amb l\'app oberta.']],
         ['radio', 'Ràdio, podcasts i notícies', ['Emissores i notícies de l\'idioma triat.', 'Podcasts de RAC1 (en català).']],
-        ['app', "Instal·lar l'app", ["iPhone: Safari › Compartir › Afegeix a la pantalla d'inici.", 'Android i ordinador: botó d\'instal·lar de la barra.']]
+        ['app', "Instal·lar l'app", ["iPhone: Safari › Compartir › Afegeix a la pantalla d'inici.", 'Android i ordinador: botó d\'instal·lar, al costat del «?».']]
       ] },
       fr: { title: "Mode d'emploi", sections: [
         ['watch', 'La montre', ['Touchez le cadran pour le retourner : Woodenson ↔ Lotus.', 'Couronne : affiche ou masque la barre du chronomètre. Poussoirs : START/STOP et LAP/0.', 'Les deux cadrans indiquent toujours l\'heure réelle.']],
         ['swipe', 'Les fenêtres', ['Doigt vers le haut ou le bas sur le calendrier : ouvre ou ferme les fenêtres.', 'Doigt sur le côté : change de fenêtre (ou de mois, au calendrier).', 'Météo · Aujourd\'hui · Soleil et lune · Saint et éphéméride · À venir · Air · Réveils · Radio · Actualités.']],
         ['cal', 'Le calendrier', ['« Auj. » ou double toucher sur le titre : retour au mois actuel.', 'Les jours fériés ne s\'affichent qu\'en catalan.']],
         ['moon', 'Thèmes et mode Zz', ['Bouton soleil : automatique (A) → jour → nuit → Zz.', 'Zz : glisser le doigt sur le côté sur le cadran change la couleur (6 couleurs et 19 combinaisons de deux couleurs avec halo) : vers la gauche, la suivante ; vers la droite, la précédente. Un toucher retourne la montre.', 'Doigt vers le haut ou le bas sur le cadran (ou molette) : intensité de la couleur.', 'En Zz, les sous-cadrans se cachent jusqu\'à ce que vous ouvriez le chronographe avec la couronne ou le lanciez ; sous la montre, la température avec une décimale et le ressenti.']],
-        ['row', 'La barre du haut', ['Langue : CA · FR · DE · IT · EN.', 'Haut-parleur : active ou coupe l\'annonce de l\'heure.', 'Radio ou podcast en cours : pause et minuterie (15–90 min, volume baissé progressivement).']],
+        ['row', 'La rangée du bas', ['Langue : CA · FR · DE · IT · EN. Plaque : la commune (touchez-la pour voir la position).', 'Haut-parleur : active ou coupe l\'annonce de l\'heure.', 'Radio ou podcast en cours : pause et minuterie (15–90 min, volume baissé progressivement).']],
         ['bell', 'Réveils', ['Touchez l\'heure et choisissez les jours.', 'Ils sonnent avec l\'app ouverte.']],
         ['radio', 'Radio et actualités', ['Stations et actualités de la langue choisie.']],
-        ['app', "Installer l'app", ["iPhone : Safari › Partager › Sur l'écran d'accueil.", "Android et ordinateur : bouton d'installation de la barre."]]
+        ['app', "Installer l'app", ["iPhone : Safari › Partager › Sur l'écran d'accueil.", "Android et ordinateur : bouton d'installation, à côté du « ? »."]]
       ] },
       de: { title: 'So funktioniert es', sections: [
         ['watch', 'Die Uhr', ['Ein Tippen auf das Zifferblatt dreht es: Woodenson ↔ Lotus.', 'Krone: Stoppuhr-Leiste ein- oder ausblenden. Drücker: START/STOPP und LAP/0.', 'Beide Zifferblätter zeigen immer die echte Zeit.']],
         ['swipe', 'Die Fenster', ['Finger nach oben oder unten auf dem Kalender: Fenster öffnen oder schließen.', 'Finger zur Seite: nächstes Fenster (oder Monat im Kalender).', 'Wetter · Heute · Sonne und Mond · Heilige und Chronik · Demnächst · Luft · Wecker · Radio · Nachrichten.']],
         ['cal', 'Der Kalender', ['„Heute“ oder Doppeltippen auf den Titel: zurück zum aktuellen Monat.', 'Feiertage werden nur auf Katalanisch angezeigt.']],
         ['moon', 'Modi und Zz-Modus', ['Sonnen-Taste: automatisch (A) → Tag → Nacht → Zz.', 'Zz: seitliches Wischen auf dem Zifferblatt wechselt die Farbe (6 Farben und 19 Zweifarben-Kombinationen mit Lichthof): nach links die nächste, nach rechts die vorherige. Tippen dreht die Uhr.', 'Finger nach oben oder unten auf dem Zifferblatt (oder Mausrad): Farbintensität.', 'Im Zz-Modus verschwinden die Hilfszifferblätter, bis Sie die Stoppuhr mit der Krone öffnen oder starten; unter der Uhr stehen die Temperatur mit einer Nachkommastelle und die gefühlte Temperatur.']],
-        ['row', 'Die obere Leiste', ['Sprache: CA · FR · DE · IT · EN.', 'Lautsprecher: Zeitansage zur vollen Stunde ein- oder ausschalten.', 'Läuft Radio oder Podcast: Pause und Sleep-Timer (15–90 Min., Lautstärke sinkt langsam).']],
+        ['row', 'Die untere Reihe', ['Sprache: CA · FR · DE · IT · EN. Schild: der Ort (antippen zeigt den Standort).', 'Lautsprecher: Zeitansage zur vollen Stunde ein- oder ausschalten.', 'Läuft Radio oder Podcast: Pause und Sleep-Timer (15–90 Min., Lautstärke sinkt langsam).']],
         ['bell', 'Wecker', ['Uhrzeit antippen und Tage wählen.', 'Sie klingeln bei geöffneter App.']],
         ['radio', 'Radio und Nachrichten', ['Sender und Nachrichten der gewählten Sprache.']],
-        ['app', 'App installieren', ['iPhone: Safari › Teilen › Zum Home-Bildschirm.', 'Android und Computer: Installieren-Taste in der Leiste.']]
+        ['app', 'App installieren', ['iPhone: Safari › Teilen › Zum Home-Bildschirm.', 'Android und Computer: Installieren-Taste neben dem „?“.']]
       ] },
       it: { title: 'Come funziona', sections: [
         ['watch', "L'orologio", ['Un tocco sul quadrante lo gira: Woodenson ↔ Lotus.', 'Corona: mostra o nasconde la barra del cronometro. Pulsanti: START/STOP e LAP/0.', "Entrambi i quadranti segnano sempre l'ora reale."]],
         ['swipe', 'Le finestre', ['Dito su o giù sul calendario: apre o chiude le finestre.', 'Dito di lato: cambia finestra (o mese, nel calendario).', 'Meteo · Oggi · Sole e luna · Santo e ricorrenza · In arrivo · Aria · Sveglie · Radio · Notizie.']],
         ['cal', 'Il calendario', ['«Oggi» o doppio tocco sul titolo: torna al mese corrente.', 'Le feste si vedono solo in catalano.']],
         ['moon', 'Temi e modalità Zz', ['Tasto del sole: automatico (A) → giorno → notte → Zz.', 'Zz: scorrere il dito di lato sul quadrante cambia colore (6 colori e 19 combinazioni di due colori con alone): verso sinistra il successivo, verso destra il precedente. Un tocco gira l\'orologio.', 'Dito su o giù sul quadrante (o rotellina): intensità del colore.', 'In Zz i quadranti secondari si nascondono finché non apri il cronografo con la corona o lo avvii; sotto l\'orologio compaiono la temperatura con un decimale e quella percepita.']],
-        ['row', 'La barra in alto', ['Lingua: CA · FR · DE · IT · EN.', "Altoparlante: attiva o silenzia l'annuncio dell'ora.", 'Radio o podcast in ascolto: pausa e timer (15–90 min, volume che scende gradualmente).']],
+        ['row', 'La fila in basso', ['Lingua: CA · FR · DE · IT · EN. Targa: il comune (toccala per vedere la posizione).', "Altoparlante: attiva o silenzia l'annuncio dell'ora.", 'Radio o podcast in ascolto: pausa e timer (15–90 min, volume che scende gradualmente).']],
         ['bell', 'Sveglie', ["Tocca l'ora e scegli i giorni.", "Suonano con l'app aperta."]],
         ['radio', 'Radio e notizie', ['Emittenti e notizie della lingua scelta.']],
-        ['app', "Installare l'app", ['iPhone: Safari › Condividi › Aggiungi alla schermata Home.', 'Android e computer: tasto di installazione nella barra.']]
+        ['app', "Installare l'app", ['iPhone: Safari › Condividi › Aggiungi alla schermata Home.', 'Android e computer: tasto di installazione, accanto al «?».']]
       ] },
       en: { title: 'How it works', sections: [
         ['watch', 'The watch', ['Tap the dial to flip it: Woodenson ↔ Lotus.', 'Crown: show or hide the stopwatch bar. Pushers: START/STOP and LAP/0.', 'Both dials always show the real time.']],
         ['swipe', 'The panels', ['Finger up or down on the calendar: open or close the panels.', 'Finger sideways: change panel (or month, on the calendar).', 'Weather · Today · Sun and moon · Saint and history · Coming up · Air · Alarms · Radio · News.']],
         ['cal', 'The calendar', ['“Today” or double-tap the title: back to the current month.', 'Holidays are shown in Catalan only.']],
         ['moon', 'Themes and Zz mode', ['Sun button: automatic (A) → day → night → Zz.', 'Zz: swipe sideways on the dial to change colour (6 colours and 19 two-colour combinations with a halo): left for the next, right for the previous. A tap flips the watch.', 'Finger up or down on the dial (or mouse wheel): colour intensity.', 'In Zz the sub-dials hide until you open the stopwatch with the crown or start it, and the temperature (one decimal) and feels-like appear below the watch.']],
-        ['row', 'The top bar', ['Language: CA · FR · DE · IT · EN.', 'Speaker: turns the on-the-hour announcement on or off.', 'While radio or a podcast plays: pause and sleep timer (15–90 min, volume fades out gradually).']],
+        ['row', 'The bottom row', ['Language: CA · FR · DE · IT · EN. Plate: the town (tap it to see the location).', 'Speaker: turns the on-the-hour announcement on or off.', 'While radio or a podcast plays: pause and sleep timer (15–90 min, volume fades out gradually).']],
         ['bell', 'Alarms', ['Tap the time and pick the days.', 'They ring while the app is open.']],
         ['radio', 'Radio and news', ['Stations and news in the chosen language.']],
-        ['app', 'Install the app', ['iPhone: Safari › Share › Add to Home Screen.', 'Android and computer: install button in the bar.']]
+        ['app', 'Install the app', ['iPhone: Safari › Share › Add to Home Screen.', 'Android and computer: install button, next to the “?”.']]
       ] }
     };
     function renderHelp() {
