@@ -4703,6 +4703,31 @@
     }
 
     let lastWeather = null;
+    // Sensació tèrmica com la donen els serveis meteorològics:
+    //  · fred (T ≤ 10 °C i vent > 4,8 km/h): índex de refredament pel vent (NWS / Environment Canada, 2001)
+    //  · calor (T ≥ 27 °C i humitat ≥ 40 %): índex de calor (NWS, regressió de Rothfusz amb correccions)
+    //  · la resta: la temperatura de l'aire
+    function feelsLike(c) {
+      const T = c && c.temperature_2m, RH = c && c.relative_humidity_2m, V = c && c.wind_speed_10m;   // °C, %, km/h
+      if (T == null) return null;
+      if (T <= 10 && V > 4.8) {
+        const p = Math.pow(V, 0.16);
+        return Math.min(T, 13.12 + 0.6215 * T - 11.37 * p + 0.3965 * T * p);
+      }
+      if (T >= 27 && RH >= 40) {
+        const F = T * 9 / 5 + 32;
+        let H = 0.5 * (F + 61 + (F - 68) * 1.2 + RH * 0.094);
+        if (H >= 80) {
+          H = -42.379 + 2.04901523 * F + 10.14333127 * RH - 0.22475541 * F * RH - 0.00683783 * F * F
+            - 0.05481717 * RH * RH + 0.00122874 * F * F * RH + 0.00085282 * F * RH * RH - 0.00000199 * F * F * RH * RH;
+          if (RH < 13 && F >= 80 && F <= 112) H -= ((13 - RH) / 4) * Math.sqrt((17 - Math.abs(F - 95)) / 17);
+          if (RH > 85 && F >= 80 && F <= 87) H += ((RH - 85) / 10) * ((87 - F) / 5);
+        }
+        return Math.max(T, (H - 32) * 5 / 9);
+      }
+      return T;
+    }
+
     // Finestra de temperatura del mode Zz (amb un decimal, segons l'idioma)
     function renderZzTemp() {
       const n = document.getElementById('zz-temp-n'), fl = document.getElementById('zz-temp-f');
@@ -4713,7 +4738,8 @@
       if (tt) tt.textContent = ({ ca: 'Temperatura', fr: 'Température', de: 'Temperatur', it: 'Temperatura', en: 'Temperature' })[currentLang] || 'Temperatura';
       if (c && c.temperature_2m != null) {
         n.textContent = `${fmt(c.temperature_2m)}°`;
-        fl.textContent = c.apparent_temperature != null ? `(${t('feels').toLowerCase()} ${fmt(c.apparent_temperature)}°)` : '';
+        const fe = feelsLike(c);
+        fl.textContent = fe != null ? `(${t('feels').toLowerCase()} ${fmt(fe)}°)` : '';
       } else {
         const off = (document.getElementById('wx-desc') || {}).getAttribute?.('data-i18n') === 'wxOffline';
         n.textContent = '';
@@ -4755,7 +4781,7 @@
       const descEl = document.getElementById('wx-desc');
       descEl.removeAttribute('data-i18n');
       descEl.textContent = wmoText(code);
-      document.getElementById('wx-feels').textContent = `${Math.round(c.apparent_temperature)}°C`;
+      document.getElementById('wx-feels').textContent = `${Math.round(feelsLike(c))}°C`;
       document.getElementById('wx-humidity').textContent = `${Math.round(c.relative_humidity_2m)}%`;
       const precip = precipitationNextHours(weather);
       if (precip) {
